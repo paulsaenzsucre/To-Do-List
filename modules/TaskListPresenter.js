@@ -26,7 +26,7 @@ class TaskListPresenter {
     this.#clearAllBtn.setAttribute('type', 'button');
     this.#clearAllBtn.setAttribute('class', 'clear-all-btn');
     this.#clearAllBtn.innerText = 'Clear all completed';
-    this.#clearAllBtn.addEventListener('click', this.removeAllCompleted);
+    this.#clearAllBtn.addEventListener('click', this.showConfirmationDialog);
     this.#view.appendChild(this.#clearAllBtn);
   }
 
@@ -36,6 +36,13 @@ class TaskListPresenter {
     const taskPresenter = new TaskPresenter(task);
     this.#presenters.push(taskPresenter);
     this.#taskList.appendChild(taskPresenter.getView());
+  }
+
+  showConfirmationDialog = () => {
+    const confirmed = window.confirm('Are you sure you want to clear everything?');
+    if (confirmed) {
+      this.removeAllCompleted();
+    }
   }
 
   removeAllCompleted = () => {
