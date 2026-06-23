@@ -30,7 +30,7 @@
 
 # 📖 To Do List <a name="about-project"></a>
 
-This project is coded with standard languages like HTML, CSS and JavaScript.
+This project is coded with standard languages like HTML, CSS and JavaScript, etc...
 
 **To Do List** is a project that let users to manage a simple list of tasks.
 
